@@ -1,0 +1,18 @@
+{
+  "_doc": [
+    "Copy this file to data/settings.json and adjust to your machine.",
+    "",
+    "model_repo  - HuggingFace repo for the base model.",
+    "lora_rank   - LoRA rank; higher = more expressive, more memory.",
+    "lora_layers - number of transformer layers to apply LoRA to.",
+    "",
+    "Presets:",
+    "  small  → Qwen2.5-7B-Instruct-4bit   (~6 GB,  rank 8,  layers 8)",
+    "  medium → Qwen2.5-14B-Instruct-4bit  (~10 GB, rank 16, layers 16)",
+    "  large  → Qwen2.5-32B-Instruct-4bit  (~20 GB, rank 16, layers 24)"
+  ],
+
+  "model_repo": "mlx-community/Qwen2.5-14B-Instruct-4bit",
+  "lora_rank": 16,
+  "lora_layers": 16
+}

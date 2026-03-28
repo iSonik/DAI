@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dai"
+version = "0.1.0"
+description = "A local AI that learns through conversation, dreams, and idle cognition. Runs on Apple Silicon."
+authors = [{name = "Arthur Pichl"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["ai", "llm", "local", "lora", "apple-silicon", "mlx"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "mlx>=0.22.0",
+    "mlx-lm>=0.21.0",
+    "mlx-embeddings>=0.0.5",
+    "rich>=13.0",
+    "prompt-toolkit>=3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/iSonik/DAI"
+Repository = "https://github.com/iSonik/DAI"
+
+[project.scripts]
+dai = "dai.__main__:main"
+dai-sleep = "dai.sleep.runner:main"
+dai-setup = "dai.setup_dai:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dai*"]

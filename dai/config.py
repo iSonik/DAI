@@ -1,0 +1,108 @@
+
+from pathlib import Path
+
+MEMORY_ROOT = Path(__file__).resolve().parent.parent / "data"
+DAILY_DIR = MEMORY_ROOT / "daily"
+WEEKLY_DIR = MEMORY_ROOT / "weekly"
+MONTHLY_DIR = MEMORY_ROOT / "monthly"
+IDENTITY_FILE = MEMORY_ROOT / "identity.md"
+TRAINING_DIR = MEMORY_ROOT / "training"
+CURATED_DIR = TRAINING_DIR / "curated"
+REPLAY_BUFFER_FILE = TRAINING_DIR / "replay_buffer.jsonl"
+ADAPTERS_DIR = MEMORY_ROOT / "adapters"
+ADAPTERS_BACKUP_DIR = MEMORY_ROOT / "adapters_backup"
+SLEEP_LOGS_DIR = MEMORY_ROOT / "sleep_logs"
+SLEEP_SCORES_FILE = MEMORY_ROOT / "sleep_scores.jsonl"
+MODEL_DIR = MEMORY_ROOT / "model"
+
+ALL_DIRS = [
+    DAILY_DIR, WEEKLY_DIR, MONTHLY_DIR,
+    CURATED_DIR, ADAPTERS_DIR, ADAPTERS_BACKUP_DIR,
+    SLEEP_LOGS_DIR, MODEL_DIR,
+]
+
+SETTINGS_FILE = MEMORY_ROOT / "settings.json"
+
+MODEL_OPTIONS = {
+    "small":  {"repo": "mlx-community/Qwen2.5-7B-Instruct-4bit",  "ram": "~6GB",  "lora_rank": 8,  "lora_layers": 8},
+    "medium": {"repo": "mlx-community/Qwen2.5-14B-Instruct-4bit", "ram": "~10GB", "lora_rank": 16, "lora_layers": 16},
+    "large":  {"repo": "mlx-community/Qwen2.5-32B-Instruct-4bit", "ram": "~20GB", "lora_rank": 16, "lora_layers": 24},
+}
+
+def _load_settings() -> dict:
+    if SETTINGS_FILE.exists():
+        import json
+        return json.loads(SETTINGS_FILE.read_text())
+    return {}
+
+_settings = _load_settings()
+MODEL_REPO = _settings.get("model_repo", MODEL_OPTIONS["medium"]["repo"])
+
+EMBEDDING_MODEL = "mlx-community/all-MiniLM-L6-v2-4bit"
+EMBEDDING_DIMS = 384
+VECTOR_WEIGHT = 0.7
+BM25_WEIGHT = 0.3
+MAX_TOKENS = 2048
+TEMPERATURE = 0.7
+REPETITION_PENALTY = 1.1
+
+LORA_RANK = _settings.get("lora_rank", 16)
+LORA_LAYERS = _settings.get("lora_layers", 16)
+TRAIN_LR = 2e-5
+TRAIN_ITERS = 80
+REM_CYCLES_MIN = 3
+REM_CYCLES_MAX = 9
+REM_TODAY_CAP = 6
+REM_CYCLES_STEP = 100
+TRAIN_BATCH_SIZE = 1
+GRAD_CHECKPOINT = True
+TRAIN_MEMORY_FRACTION = 0.5
+
+REPLAY_MAX_SIZE = 2000
+REPLAY_MIX_RATIO = 0.3
+
+CURATION_THRESHOLD = 0.6
+
+SELFTEST_NUM_QUESTIONS = 10
+SELFTEST_PASS_THRESHOLD = 0.7
+
+DAILY_KEEP_DAYS = 7
+WEEKLY_KEEP_DAYS = 30
+
+MERGE_INTERVAL_DAYS = 30
+
+SLEEP_HOUR = 23
+
+NEURO_STATE_FILE = MEMORY_ROOT / "neurochemistry.json"
+
+ADENOSINE_PER_EXCHANGE = 0.005
+ADENOSINE_PER_CORRECTION = 0.01
+ADENOSINE_PER_FLUFF = 0.002
+ADENOSINE_THRESHOLD = 1.0
+
+CORTISOL_PER_CORRECTION = 0.1
+CORTISOL_DECAY_PER_SLEEP = 0.15
+CORTISOL_MAX_BOOST = 0.5
+
+DOPAMINE_REWARD_APPROVAL = 1.5
+DOPAMINE_REWARD_NEUTRAL = 1.0
+DOPAMINE_REWARD_CORRECTION = 2.0
+
+ADENOSINE_HIGH = 0.7
+ADENOSINE_MED = 0.4
+CORTISOL_HIGH = 0.5
+CORTISOL_MED = 0.2
+HAPPINESS_HIGH = 0.7
+HAPPINESS_MED = 0.4
+HAPPINESS_LOW = 0.2
+
+RUMINATE_INTERVAL_SECS = 120
+DAYDREAM_INTERVAL_SECS = 180
+THOUGHT_MAX_TOKENS = 150
+DAYDREAM_MAX_TOKENS = 200
+DAYDREAM_TEMPERATURE = 0.95
+MIND_SCOPE_TODAY = 0.70
+MIND_SCOPE_WEEK  = 0.20
+MIND_SCOPE_MONTH = 0.10
+
+ASSISTANT_NAME = "Dai"
